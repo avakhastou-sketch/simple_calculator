@@ -1,0 +1,17 @@
+name: Calculator Tests
+
+on: [push, pull_request]
+
+jobs:
+test:
+runs-on: ubuntu-latest
+
+steps:
+  - name: Checkout code
+    uses: actions/checkout@v4
+
+  - name: Compile tests
+    run: g++ test_calculator.cpp -o test
+
+  - name: Run tests
+    run: ./test
